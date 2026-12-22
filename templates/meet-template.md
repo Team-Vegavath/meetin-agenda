@@ -1,10 +1,10 @@
-## Date
+# Topic of the meet
 
-## Time
+[← Back to all meets](../../README.md)
 
-## Led by
-
-## Number of attendees
+**Date:** DD Mon YYYY, start to end time  
+**Led by:**  
+**Attendees:** (number only)
 
 ## Discussed
 

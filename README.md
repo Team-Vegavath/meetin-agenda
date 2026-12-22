@@ -4,13 +4,13 @@ Meeting notes for Team Vegavath's coding domain at PES University EC Campus.
 
 ## Latest meet
 
-[22 Dec 2026 — Coding projects, teamwork and AI tools](meets/2026-12/2026-12-22.md)
+[22 Dec 2026: Architecture, docs and what's next](meets/2026-12/2026-12-22.md)
 
 ## All meets
 
 ### December 2026
 
-- [22 Dec 2026 — Coding projects, teamwork and AI tools](meets/2026-12/2026-12-22.md)
+- [22 Dec 2026: Architecture, docs and what's next](meets/2026-12/2026-12-22.md)
 
 ## How to add a meet
 
