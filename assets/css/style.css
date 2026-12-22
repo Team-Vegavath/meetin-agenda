@@ -1,0 +1,54 @@
+/* Colours and fonts follow vegavath.live */
+:root { --bg: #0a0a0a; --card: #161616; --line: #2e2e2e; --text: #f0f0f0; --soft: #b0b0b0; --accent: #ef5d08; --gold: #f29c04; color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: 17px/1.65 "Space Grotesk", system-ui, sans-serif; overflow-wrap: break-word; }
+h1, h2, h3, .brand, dd, article li > strong:first-child { font-family: "Chakra Petch", system-ui, sans-serif; }
+h1 { font-size: clamp(2.2rem, 7vw, 3.6rem); line-height: 1.05; margin: 0 0 16px; }
+h2 { font-size: 1.6rem; line-height: 1.2; margin: 56px 0 18px; }
+h3 { color: var(--soft); font-size: 1.1rem; margin: 28px 0 8px; }
+a { color: var(--gold); text-underline-offset: 4px; }
+a:hover { color: var(--text); }
+a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+.top, main, footer { width: 100%; max-width: 920px; margin-inline: auto; padding-inline: 20px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.top a { padding-block: 18px; color: var(--soft); text-decoration: none; }
+.top a:hover { color: var(--text); }
+.top .brand { color: var(--text); font-weight: 700; font-size: 1.1rem; }
+.brand span { color: var(--accent); }
+main { flex: 1; padding-bottom: 80px; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-block: 24px; border-top: 1px solid var(--line); color: var(--soft); font-size: 15px; }
+
+.hero { position: relative; padding: 64px 0 40px; }
+.hero::before { content: ""; position: absolute; inset: 0 0 0 58%; z-index: -1; background: repeating-linear-gradient(115deg, var(--accent) 0 5px, transparent 5px 30px); -webkit-mask: linear-gradient(90deg, transparent, #000); mask: linear-gradient(90deg, transparent, #000); }
+.hero p, .lede { color: var(--soft); font-size: 1.2rem; max-width: 34em; margin: 0; }
+
+.latest { display: block; padding: clamp(24px, 5vw, 44px); background: var(--accent); color: #0a0a0a; text-decoration: none; }
+.latest:hover { background: var(--gold); color: #0a0a0a; }
+.latest h2 { font-size: clamp(1.7rem, 5vw, 2.5rem); margin: 8px 0 12px; }
+.latest p { margin: 0 0 20px; max-width: 36em; font-weight: 500; }
+.tag, .meta, .go { display: block; font-weight: 700; }
+.go { margin-top: 20px; font-size: 1.1rem; }
+.row { display: flex; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); color: var(--text); text-decoration: none; }
+.row span { flex: 0 0 64px; color: var(--soft); }
+.row:hover b { color: var(--gold); }
+
+.back { display: inline-block; padding: 28px 0 24px; text-decoration: none; }
+dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; margin: 32px 0 0; background: var(--line); border: 1px solid var(--line); }
+dl div { background: var(--card); padding: 14px 18px; }
+dt { color: var(--soft); font-size: 15px; }
+dd { margin: 0; font-weight: 600; font-size: 1.1rem; }
+article li { margin-bottom: 12px; }
+article ul { padding-left: 1.2em; }
+article li::marker { color: var(--accent); }
+article ol { list-style: none; padding: 0; counter-reset: n; }
+article ol > li { counter-increment: n; position: relative; margin: 0; padding: 18px 0 18px 56px; border-top: 1px solid var(--line); color: var(--soft); }
+article ol > li::before { content: counter(n); position: absolute; left: 0; top: 14px; color: var(--accent); font: 700 1.9rem/1.2 "Chakra Petch", system-ui, sans-serif; }
+article ol > li > strong:first-child { display: block; color: var(--text); font-size: 1.2rem; }
+table { display: block; overflow-x: auto; border-collapse: collapse; }
+th, td { padding: 10px 16px; border: 1px solid var(--line); text-align: left; }
+th { background: var(--card); }
+code { background: var(--card); padding: 2px 6px; font-size: .9em; }
+pre { overflow-x: auto; background: var(--card); padding: 16px; }
+pre code { padding: 0; }
+img { max-width: 100%; height: auto; }

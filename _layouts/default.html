@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  {% if page.url == "/" or page.url == "/index.html" %}{% assign home = true %}{% endif %}
+  <title>{% unless home %}{{ page.title | escape }} | {% endunless %}{{ site.title | escape }}</title>
+  <meta name="description" content="{{ page.summary | default: site.description | escape }}">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Space+Grotesk:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.github.build_revision }}">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="{{ '/' | relative_url }}">Vegavath <span>Coding Meets</span></a>
+    <a href="https://vegavath.live">Main site</a>
+  </header>
+
+  <main>
+  {% if home %}
+    {% assign meets = site.pages | where_exp: "p", "p.path contains 'meets/'" | where_exp: "p", "p.date != nil" | sort: "date" | reverse %}
+    {% assign latest = meets | first %}
+    <section class="hero">
+      <h1>Coding meets</h1>
+      <p>What we talked about, what's next, and anything you missed.</p>
+    </section>
+
+    {% if latest %}
+    <a class="latest" href="{{ latest.url | relative_url }}">
+      <span class="tag">Latest meet</span>
+      <h2>{{ latest.title | escape }}</h2>
+      <p>{{ latest.summary | escape }}</p>
+      <span class="meta">{{ latest.date | date: "%-d %b %Y" }}{% if latest.time %}, {{ latest.time | escape }}{% endif %}</span>
+      <span class="go">Read the notes &rarr;</span>
+    </a>
+    {% endif %}
+
+    {% if meets.size > 1 %}
+    <section>
+      <h2>Earlier meets</h2>
+      {% assign month = "" %}
+      {% for m in meets offset: 1 %}
+        {% assign this_month = m.date | date: "%B %Y" %}
+        {% if this_month != month %}<h3>{{ this_month }}</h3>{% assign month = this_month %}{% endif %}
+        <a class="row" href="{{ m.url | relative_url }}"><span>{{ m.date | date: "%-d %b" }}</span><b>{{ m.title | escape }}</b></a>
+      {% endfor %}
+    </section>
+    {% endif %}
+  {% else %}
+    <a class="back" href="{{ '/' | relative_url }}">&larr; All meets</a>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.summary %}<p class="lede">{{ page.summary | escape }}</p>{% endif %}
+    {% if page.date %}
+    <dl>
+      <div><dt>Date</dt><dd>{{ page.date | date: "%-d %b %Y" }}</dd></div>
+      {% if page.time %}<div><dt>Time</dt><dd>{{ page.time | escape }}</dd></div>{% endif %}
+      {% if page.led_by %}<div><dt>Led by</dt><dd>{{ page.led_by | escape }}</dd></div>{% endif %}
+      {% if page.attendees %}<div><dt>Attendees</dt><dd>{{ page.attendees | escape }}</dd></div>{% endif %}
+    </dl>
+    {% endif %}
+    <article>{{ content }}</article>
+  {% endif %}
+  </main>
+
+  <footer>
+    <span>Team Vegavath, PES University EC Campus</span>
+    {% if home %}<a href="https://github.com/Team-Vegavath/meeting-agenda">View on GitHub</a>
+    {% else %}<a href="https://github.com/Team-Vegavath/meeting-agenda/blob/main/{{ page.path }}">Spot a mistake? Fix it on GitHub</a>{% endif %}
+  </footer>
+</body>
+</html>
