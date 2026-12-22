@@ -8,65 +8,77 @@
   <title>{% unless home %}{{ page.title | escape }} | {% endunless %}{{ site.title | escape }}</title>
   <meta name="description" content="{{ page.summary | default: site.description | escape }}">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Space+Grotesk:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Space+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.github.build_revision }}">
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="{{ '/' | relative_url }}">Vegavath <span>Coding Meets</span></a>
-    <a href="https://vegavath.live">Main site</a>
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="Coding meets home"><img src="https://pub-f86fbbd7cd4a45088698b74e2b9a3e5f.r2.dev/icons/logo.png" alt="" width="40" height="40"><span>Team Vegavath</span></a>
+    <a class="btn-outline small" href="https://vegavath.live">Main site</a>
   </header>
 
   <main>
   {% if home %}
     {% assign meets = site.pages | where_exp: "p", "p.path contains 'meets/'" | where_exp: "p", "p.date != nil" | sort: "date" | reverse %}
     {% assign latest = meets | first %}
-    <section class="hero">
-      <h1>Coding meets</h1>
-      <p>What we talked about, what's next, and anything you missed.</p>
-    </section>
+    <p class="label">Notes, plans &amp; what you missed</p>
+    <h1>Coding meets</h1>
 
     {% if latest %}
-    <a class="latest" href="{{ latest.url | relative_url }}">
-      <span class="tag">Latest meet</span>
+    <section class="card latest">
+      <time datetime="{{ latest.date | date: '%Y-%m-%d' }}">{{ latest.date | date: "%d %b %Y" }}{% if latest.time %}, {{ latest.time | escape }}{% endif %}</time>
       <h2>{{ latest.title | escape }}</h2>
       <p>{{ latest.summary | escape }}</p>
-      <span class="meta">{{ latest.date | date: "%-d %b %Y" }}{% if latest.time %}, {{ latest.time | escape }}{% endif %}</span>
-      <span class="go">Read the notes &rarr;</span>
-    </a>
+      <div class="buttons">
+        <a class="btn-primary" href="{{ latest.url | relative_url }}">Read latest notes</a>
+        <a class="btn-outline" href="https://github.com/Team-Vegavath/meeting-agenda">View on GitHub</a>
+      </div>
+    </section>
     {% endif %}
 
     {% if meets.size > 1 %}
-    <section>
-      <h2>Earlier meets</h2>
-      {% assign month = "" %}
+    <h2 class="section">Earlier meets</h2>
+    <div class="grid">
       {% for m in meets offset: 1 %}
-        {% assign this_month = m.date | date: "%B %Y" %}
-        {% if this_month != month %}<h3>{{ this_month }}</h3>{% assign month = this_month %}{% endif %}
-        <a class="row" href="{{ m.url | relative_url }}"><span>{{ m.date | date: "%-d %b" }}</span><b>{{ m.title | escape }}</b></a>
+      <a class="card" href="{{ m.url | relative_url }}">
+        <time datetime="{{ m.date | date: '%Y-%m-%d' }}">{{ m.date | date: "%d %b %Y" }}</time>
+        <h3>{{ m.title | escape }}</h3>
+        <span class="view">Read notes &rarr;</span>
+      </a>
       {% endfor %}
-    </section>
+    </div>
     {% endif %}
   {% else %}
-    <a class="back" href="{{ '/' | relative_url }}">&larr; All meets</a>
+    <p class="label">{% if page.date %}Meeting notes{% else %}Coding meets{% endif %}</p>
     <h1>{{ page.title | escape }}</h1>
     {% if page.summary %}<p class="lede">{{ page.summary | escape }}</p>{% endif %}
     {% if page.date %}
     <dl>
-      <div><dt>Date</dt><dd>{{ page.date | date: "%-d %b %Y" }}</dd></div>
+      <div><dt>Date</dt><dd>{{ page.date | date: "%d %b %Y" }}</dd></div>
       {% if page.time %}<div><dt>Time</dt><dd>{{ page.time | escape }}</dd></div>{% endif %}
       {% if page.led_by %}<div><dt>Led by</dt><dd>{{ page.led_by | escape }}</dd></div>{% endif %}
       {% if page.attendees %}<div><dt>Attendees</dt><dd>{{ page.attendees | escape }}</dd></div>{% endif %}
     </dl>
     {% endif %}
     <article>{{ content }}</article>
+    <div class="buttons end">
+      <a class="btn-primary" href="{{ '/' | relative_url }}">All meets</a>
+      <a class="btn-outline" href="https://github.com/Team-Vegavath/meeting-agenda/blob/main/{{ page.path }}">Fix a mistake</a>
+    </div>
   {% endif %}
   </main>
 
   <footer>
-    <span>Team Vegavath, PES University EC Campus</span>
-    {% if home %}<a href="https://github.com/Team-Vegavath/meeting-agenda">View on GitHub</a>
-    {% else %}<a href="https://github.com/Team-Vegavath/meeting-agenda/blob/main/{{ page.path }}">Spot a mistake? Fix it on GitHub</a>{% endif %}
+    <div class="foot">
+      <div class="foot-brand"><img src="https://pub-f86fbbd7cd4a45088698b74e2b9a3e5f.r2.dev/icons/logo.png" alt="" width="40" height="40"><b>Team Vegavath &middot; PESU ECC</b></div>
+      <nav aria-label="Footer">
+        <a href="https://vegavath.live/events">Events</a>
+        <a href="https://vegavath.live/projects">Projects</a>
+        <a href="https://www.instagram.com/teamvegavath_pesu/">Instagram</a>
+        <a href="https://www.linkedin.com/company/team-vegavath-pesu">LinkedIn</a>
+        <a href="https://github.com/Team-Vegavath">GitHub</a>
+      </nav>
+    </div>
   </footer>
 </body>
 </html>
